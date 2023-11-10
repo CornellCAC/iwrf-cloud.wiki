@@ -23,7 +23,7 @@ However, since costs may accrue for any cluster that exists, even if it is not c
 it may be preferable to destroy a cluster after you are done using it.
 A new copy of the cluster could then be recreated later from the same specification.
 
-[Provisioning a Cluster on AWS](Provisioning a Cluster on AWS)
+[Provisioning a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Provisioning-a-Cluster-on-AWS)
 
 ## Configuring the virtual cluster nodes
 
@@ -31,10 +31,10 @@ A new copy of the cluster could then be recreated later from the same specificat
 
 ## Running a job on the virtual cluster
 
-[Running a Job on a Cluster](Running a Job on a Cluster)
+[Running a Job on a Cluster](https://github.com/CornellCAC/iwrf-cloud/wiki/Running-a-Job-on-a-Cluster)
 
 ## Cleaning up afterwards
 
-[Cleaning up a Cluster on AWS](Cleaning up a Cluster on AWS)
+[Cleaning Ip a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Cleaning-Up-a-Cluster-on-AWS)
 
 
