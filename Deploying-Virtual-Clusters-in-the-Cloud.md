@@ -35,6 +35,6 @@ A new copy of the cluster could then be recreated later from the same specificat
 
 ## Cleaning up afterwards
 
-[Cleaning Ip a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Cleaning-Up-a-Cluster-on-AWS)
+[Cleaning Up a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Cleaning-Up-a-Cluster-on-AWS)
 
 
