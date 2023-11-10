@@ -27,7 +27,7 @@ A new copy of the cluster could then be recreated later from the same specificat
 
 ## Configuring the virtual cluster nodes
 
-[Configuring a Cluster on AWS](Configuring a Cluster on AWS)
+[Configuring a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Configuring-a-Cluster-on-AWS)
 
 ## Running a job on the virtual cluster
 
