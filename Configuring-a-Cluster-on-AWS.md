@@ -1,4 +1,4 @@
-**Note: This content has not yet been arranged and formatted!**
+**Note: This content has not yet been completed or fully arranged and formatted!**
 
 * Log in to the head node of the cluster (must supply the private SSH key to be allowed in) and run a test
   * pcluster ssh --cluster-name hello-world -i /path/to/keyfile.pem
