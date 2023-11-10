@@ -1,4 +1,4 @@
-**Note: This content has not yet been arranged and formatted!**
+**Note: This content has not yet been completed or fully arranged and formatted!**
 
 Take down the cluster to stop being charged for it:
   ```
