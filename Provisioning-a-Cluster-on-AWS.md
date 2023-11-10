@@ -1,4 +1,4 @@
-**Note: This content has not yet been arranged and formatted!**
+**Note: This content has not yet been completed or fully arranged and formatted!**
 
 Access an AWS instance through the web:
 * Log in to the [AWS Dashboard](https://signin.aws.amazon.com/)
