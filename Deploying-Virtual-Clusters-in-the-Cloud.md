@@ -2,7 +2,8 @@
 
 These pages discuss the tasks one must complete to create and use a virtual compute cluster on a cloud platform.
 They do not discuss running a particular application (like I-WRF) in the cluster.
-Any examples of performing these tasks on a specific cloud platform will include the cloud provider in the page name.
+Any examples of performing these tasks on a specific cloud platform will include the cloud provider in the page name
+(for example Amazon Web Services will be denoted as AWS and Google Cloud Platform as GCP).
 For some tasks, parallel examples may be shown for different providers.
 However, for some tasks the reader may need to translate examples for one cloud provider so that they work with a different provider.
 
