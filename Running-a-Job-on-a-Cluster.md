@@ -1,4 +1,4 @@
-**Note: This content has not yet been arranged and formatted!**
+**Note: This content has not yet been completed or fully arranged and formatted!**
 
 Submit a job that runs that script:
   ```
