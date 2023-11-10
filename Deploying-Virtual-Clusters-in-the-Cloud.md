@@ -27,14 +27,28 @@ A new copy of the cluster could then be recreated later from the same specificat
 
 ## Configuring the virtual cluster nodes
 
+Configuring your cluster involves preparing the raw virtual computers to run your particular job.
+This may involve installing software, copying source code to the head node and compiling it,
+deploying containers, copying data files, or configuring systems settings on the nodes.
+If a virtual cluster is destroyed and then recreated, you will need to perform this configuration again on the new cluster,
+so it is beneficial to use tools that automate the configuration process.
+
 [Configuring a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Configuring-a-Cluster-on-AWS)
 
 ## Running a job on the virtual cluster
+
+Once your cluster has been provisioned and configured, you can issue commands to start and manage a job on it.
+Management may include monitoring or cancelling the job.
+Slurm is a commonly used tool for starting and managing jobs on clusters.
 
 [Running a Job on a Cluster](https://github.com/CornellCAC/iwrf-cloud/wiki/Running-a-Job-on-a-Cluster)
 
 ## Cleaning up afterwards
 
-[Cleaning Up a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Cleaning-Up-a-Cluster-on-AWS)
+When your job is finished and you want to minimize your ongoing cloud platform expenses,
+you can choose to either "turn off" your virtual cluster or destroy it completely.
+Turning it off saves costs for having it running, but still incurs charges for storage and platform "objects" like instances and networks.
+To avoid all ongoing charges, it is important that you take the cluster down correctly so that it is thoroughly destroyed.
 
+[Cleaning Up a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Cleaning-Up-a-Cluster-on-AWS)
 
