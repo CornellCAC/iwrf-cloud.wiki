@@ -43,20 +43,63 @@ The key file must now be imported into your CloudShell and prepared for use:
 The uploaded file will be placed in the home directory.
 * For OpenSSH to accept the file when logging in to the head node, you must restrict its permissions
 so that only the owner can read or write it.  In the CloudShell, issue a command like:
-`chmod 600 keyfile.pem`
+
+  `chmod 600 keyfile.pem`
 
 ### Install AWS ParallelCluster
 
-* [Install AWS ParallelCluster](https://docs.aws.amazon.com/parallelcluster/latest/ug/install-v3-virtual-environment.html) in a virtual environment to isolate this work's Python requirements (command summary):
-  * Create and activate a new environment named "test" in the home directory (or choose a different name and/or location):
-    * python3 -m virtualenv test
-    * source test/bin/activate
-  * Install ParallelCluster:
-    * pip3 install aws-parallelcluster
-  * Install the Node Version Manager and use it to install a version of Node.js that is known to work in this environment:
-    * Note that as of this writing, using the latest version of NVM (as described in the link above) will produce an error and you instead need to specify the most recent working version, 16.8.0.  (Ben had a problem with the original choice 18.8.2ls  remaining around and we might want to include some links to managing Node versions)
-    * curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
-    * chmod ug+x ~/.nvm/nvm.sh
-    * source ~/.nvm/nvm.sh
-    * nvm install 16.8.0
+Before creating a virtual parallel cluster from this instance, you must install the AWS ParallelCluster Python package.
+It is recommended that [this be done in a virtual environment](https://docs.aws.amazon.com/parallelcluster/latest/ug/install-v3-virtual-environment.html).
+The steps below create a virtual environment called "test", install ParallelCluster and also install Node.js,
+which is required by the underlying AWS Cloud Development Kit (AWS CDK):
 
+* From the home directory, create and activate a new virtual environment named "test" (or install in a different location or with a different name):
+
+    `python3 -m virtualenv test`
+
+    `source test/bin/activate`
+
+* Install ParallelCluster:
+
+    `pip3 install aws-parallelcluster`
+
+* Install the Node Version Manager (NVM) and use it to install a version of Node.js that is known to work in this environment.
+As of this writing, the latest version of NVM (as described in the link above) will produce an error.
+Instead, specify the most recent working version, 16.8.0:
+
+    `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash`
+
+    `chmod ug+x ~/.nvm/nvm.sh`
+
+    `source ~/.nvm/nvm.sh`
+
+    `nvm install 16.8.0`
+
+## Configure and Create a Virtual Cluster
+
+* Create a hello-world.yaml file to define the cluster configuration:
+  * Run the configuration generator and supply the necessary values:
+    * pcluster configure --config hello-world.yaml
+    * Enter the number of the desired region or Enter to accept the default
+    * Choose the number of the SSH private key that you will use (do not include the file name extension)
+    * Choose slurm (#1) for the scheduler
+    * Use alinux2 (#1) for the OS (is this right?)
+    * Use t2.micro for the head node type
+    * Select one queue with a default name
+    * Select 1 for the compute resources for the queue (this is the number of resource types)
+    * Accept t2.micro as the type of resource for the queue
+    * Pick some number of instances (4)
+    * Choose the default answers for the remaining options
+    * Bennett recommends a head and worker node root volume size of 50 Gb to hold the OS and docker image plus Singularity sandbox
+      * Can this be set somewhere in here, or do we have to edit the file after it is created by the configure command?
+  * Wait while some cluster components are created, after which the command prompt returns (how long does this take?)
+
+## Test the Virtual Cluster
+[running a Hello World application](https://www.hpcworkshops.com/05-create-cluster/04-run-1stjob.html):
+
+* Create and start the cluster using the configuration file and giving the cluster a name:
+  * pcluster create-cluster --cluster-name hello-world --cluster-configuration hello-world.yaml
+  * When the cluster creation is complete, JSON describing the cluster will be printed.  This is the output of pcluster list-clusters
+  * Repeatedly issue the list-clusters command until the status changes to CREATE_COMPLETE before using the cluster
+  * My cluster took longer to create than Bennett's, or so we think.  How long did it take?  Was it because of min 2 workers?  Other reasons?
+  * When Bennett tried to start a cluster while Ben's was still starting, it terminated Ben's.  Not clear why - are there limitations, or bugs?
