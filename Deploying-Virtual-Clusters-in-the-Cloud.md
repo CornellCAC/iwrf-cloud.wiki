@@ -4,16 +4,30 @@ These pages discuss the tasks one must complete to create and use a virtual comp
 They do not discuss running a particular application (like I-WRF) in the cluster.
 Any examples of performing these tasks on a specific cloud platform will include the cloud provider in the page name
 (for example Amazon Web Services will be denoted as AWS and Google Cloud Platform as GCP).
-For some tasks, parallel examples may be shown for different providers.
+For some tasks, parallel examples may be shown for different providers or techniques.
 However, for some tasks the reader may need to translate examples for one cloud provider so that they work with a different provider.
 
 # Overview
 
 The work of creating and using a virtual compute cluster on a cloud platform is broken down here into four parts:
+* Logging in to a shell on the cloud provider
 * Provisioning (creating) the virtual cluster
 * Configuring the nodes in the virtual cluster
 * Running a job on the virtual cluster
 * Cleaning up after running a job on the virtual cluster
+
+## Logging in to a shell on the cloud provider
+
+The steps to create a virtual HPC cluster on a cloud platform must be performed
+while logged into a shell on that cloud platform.
+The traditional way to do this is to create a stand-alone instance for this purpose
+and then log in to that instance using the [ssh command](https://en.wikipedia.org/wiki/Secure_Shell)
+or a tool like [PuTTY](https://www.putty.org/).
+Some cloud providers make it easier to perform this task by creating an instance for you
+and opening up a shell on that instance within a web browser.
+AWS has this functionality, called [CloudShell](https://aws.amazon.com/cloudshell/).
+
+[Logging in to an AWS instance using CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Login-with-CloudShell)
 
 ## Provisioning a virtual cluster
 
