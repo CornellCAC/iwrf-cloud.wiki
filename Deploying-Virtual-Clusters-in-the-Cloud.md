@@ -27,7 +27,7 @@ Some cloud providers make it easier to perform this task by creating an instance
 and opening up a shell on that instance within a web browser.
 AWS has this functionality, called [CloudShell](https://aws.amazon.com/cloudshell/).
 
-[Logging in to an AWS instance using CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Login-with-CloudShell)
+[Logging in to an AWS instance with CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Login-to-an-AWS-Instance-with-CloudShell)
 
 ## Provisioning a virtual cluster
 
