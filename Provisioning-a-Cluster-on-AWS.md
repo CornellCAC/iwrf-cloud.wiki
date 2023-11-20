@@ -1,6 +1,20 @@
 **Note: This content has not yet been completed or fully arranged and formatted!**
 
-Access an AWS instance through the web:
+## Introduction
+
+A virtual HPC cluster can be created on a cloud platform by creating some instances
+(one manager and several worker nodes), then configuring them to provide
+job control functionality with [SLURM](https://slurm.schedmd.com/).
+Amazon Web Services (AWS) provides some assistance with this task through their
+[ParallelCluster](https://aws.amazon.com/hpc/parallelcluster/) management tool.
+This page describes how to:
+* Open a shell in AWS using their web-based [CloudShell](https://aws.amazon.com/cloudshell) feature.
+* Configure that shell for using ParallelCluster.
+* Configure and create a virtual cluster using ParallelCluster.
+* Test the virtual cluster.
+
+## Open an AWS Shell in the Web Dashboard
+
 * Log in to the [AWS Dashboard](https://signin.aws.amazon.com/)
 * Do you need to explicitly select a region, or is "Global" good enough?
   * Need to use the same region each time, so safest to choose it explicitly
@@ -9,7 +23,9 @@ Access an AWS instance through the web:
   * There can only be one view open to the CloudShell at a time.  Opening another disconnects the existing one
   * What IAM permissions are required to run CloudShell?
 
-Set up steps on that instance - only need to do these once
+## Configure the AWS Shell
+
+only need to do these once
 * [Need to have an SSH key pair in the AWS account for initial SSH access to the cluster's head node](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html?icmpid=docs_ec2_console)
   * In dashboard's [Network & Security section](https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fus-east-1.console.aws.amazon.com%2Fec2%2Fhome%3Fregion%3Dus-east-1%23KeyPairs&data=05%7C01%7Cwbt3%40cornell.edu%7C79e41128afef419a085c08dbd0ba05a1%7C5d7e43661b9b45cf8e79b14b27df46e1%7C0%7C0%7C638333269602758717%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=S2SmgDRNEHCPl9XUKekWYKInP4jYXFPEB4EBIWhk2kM%3D&reserved=0), can either [create a pair](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html) and download private key, or upload public key
     * If creating, private key will automatically be downloaded to your browser's default download location
@@ -29,7 +45,8 @@ Set up steps on that instance - only need to do these once
     * source ~/.nvm/nvm.sh
     * nvm install 16.8.0
 
-Create a cluster and practice using it by [running a Hello World application](https://www.hpcworkshops.com/05-create-cluster/04-run-1stjob.html):
+## Configure and Create a Virtual Cluster
+
 * Create a hello-world.yaml file to define the cluster configuration:
   * Run the configuration generator and supply the necessary values:
     * pcluster configure --config hello-world.yaml
@@ -46,6 +63,10 @@ Create a cluster and practice using it by [running a Hello World application](ht
     * Bennett recommends a head and worker node root volume size of 50 Gb to hold the OS and docker image plus Singularity sandbox
       * Can this be set somewhere in here, or do we have to edit the file after it is created by the configure command?
   * Wait while some cluster components are created, after which the command prompt returns (how long does this take?)
+
+## Test the Virtual Cluster
+[running a Hello World application](https://www.hpcworkshops.com/05-create-cluster/04-run-1stjob.html):
+
 * Create and start the cluster using the configuration file and giving the cluster a name:
   * pcluster create-cluster --cluster-name hello-world --cluster-configuration hello-world.yaml
   * When the cluster creation is complete, JSON describing the cluster will be printed.  This is the output of pcluster list-clusters
