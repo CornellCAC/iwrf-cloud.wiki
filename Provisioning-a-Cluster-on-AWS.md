@@ -8,19 +8,46 @@ job control functionality with [SLURM](https://slurm.schedmd.com/).
 Amazon Web Services (AWS) provides some assistance with this task through their
 [ParallelCluster](https://aws.amazon.com/hpc/parallelcluster/) management tool.
 This page describes how to:
-* Configure an instance for using ParallelCluster.
+* Prepare an instance for using ParallelCluster.
 * Configure and create a virtual cluster using ParallelCluster.
 * Test the virtual cluster.
 
-## Configure the AWS Instance
+## Prepare the AWS Instance
 
-only need to do these once
-* [Need to have an SSH key pair in the AWS account for initial SSH access to the cluster's head node](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html?icmpid=docs_ec2_console)
-  * In dashboard's [Network & Security section](https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fus-east-1.console.aws.amazon.com%2Fec2%2Fhome%3Fregion%3Dus-east-1%23KeyPairs&data=05%7C01%7Cwbt3%40cornell.edu%7C79e41128afef419a085c08dbd0ba05a1%7C5d7e43661b9b45cf8e79b14b27df46e1%7C0%7C0%7C638333269602758717%7CUnknown%7CTWFpbGZsb3d8eyJWIjoiMC4wLjAwMDAiLCJQIjoiV2luMzIiLCJBTiI6Ik1haWwiLCJXVCI6Mn0%3D%7C3000%7C%7C%7C&sdata=S2SmgDRNEHCPl9XUKekWYKInP4jYXFPEB4EBIWhk2kM%3D&reserved=0), can either [create a pair](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html) and download private key, or upload public key
-    * If creating, private key will automatically be downloaded to your browser's default download location
-  * In CloudShell, upload the private key file through Actions menu - Upload file.  Will be placed in home directory.
-  * Must restrict its permissions for it to be accepted when logging in to head node:
-    * chmod 600 keyfile.pem
+These instructions assume you have created and logged in to an AWS instance.
+The easiest way to do this if [through the AWS Console's CloudShell feature]
+(https://github.com/CornellCAC/iwrf-cloud/wiki/Login-to-an-AWS-Instance-with-CloudShell).
+The steps in this section need only been performed once, after which any number of ParallelClusters can be created.
+The two preparation tasks are:
+* Create and import an SSH key
+* Install the AWS ParallelCluster software
+
+### Create and import an SSH key
+
+An SSH key pair must be stored with your AWS account and included in the ParallelCluster configuration
+in order for you to log in to the cluster's head node.
+Initial login with a password is not allowed.
+The steps below will create a new key pair in AWS EC2 through the web console,
+but alternative creation methods will also work.
+For information about AWS EC2 key pairs, see [their documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html).
+
+* Visit the console's [EC2 dashboard](https://us-east-1.console.aws.amazon.com/ec2/home) and
+click on "Key pairs" in the Resources panel at the top or under Network & Security in the panel on the left.
+* Click the "Create key pair" button in the upper right (note that existing key pairs can be imported in the Actions dropdown).
+* When the "Create key pair" view appears, enter a suitable name for the key (avoiding spaces in the name),
+select ".pem" as the download format, and click "Create key pair".
+* The private key will automatically be downloaded to your browser's default download location
+in a file having the name you provided.
+
+The key file must now be imported into your CloudShell and prepared for use:
+* In CloudShell, open the Actions menu (upper right) and select "Upload file", then browse to your private key file.
+The uploaded file will be placed in the home directory.
+* For OpenSSH to accept the file when logging in to the head node, you must restrict its permissions
+so that only the owner can read or write it.  In the CloudShell, issue a command like:
+`chmod 600 keyfile.pem`
+
+### Install AWS ParallelCluster
+
 * [Install AWS ParallelCluster](https://docs.aws.amazon.com/parallelcluster/latest/ug/install-v3-virtual-environment.html) in a virtual environment to isolate this work's Python requirements (command summary):
   * Create and activate a new environment named "test" in the home directory (or choose a different name and/or location):
     * python3 -m virtualenv test
