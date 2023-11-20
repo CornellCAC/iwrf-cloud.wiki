@@ -8,22 +8,11 @@ job control functionality with [SLURM](https://slurm.schedmd.com/).
 Amazon Web Services (AWS) provides some assistance with this task through their
 [ParallelCluster](https://aws.amazon.com/hpc/parallelcluster/) management tool.
 This page describes how to:
-* Open a shell in AWS using their web-based [CloudShell](https://aws.amazon.com/cloudshell) feature.
-* Configure that shell for using ParallelCluster.
+* Configure an instance for using ParallelCluster.
 * Configure and create a virtual cluster using ParallelCluster.
 * Test the virtual cluster.
 
-## Open an AWS Shell in the Web Dashboard
-
-* Log in to the [AWS Dashboard](https://signin.aws.amazon.com/)
-* Do you need to explicitly select a region, or is "Global" good enough?
-  * Need to use the same region each time, so safest to choose it explicitly
-* In the upper right of the dashboard, click the icon for [CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html) to open a shell in an instance
-  * Each user in an account will be running their own CloudShell - files aren't shared.
-  * There can only be one view open to the CloudShell at a time.  Opening another disconnects the existing one
-  * What IAM permissions are required to run CloudShell?
-
-## Configure the AWS Shell
+## Configure the AWS Instance
 
 only need to do these once
 * [Need to have an SSH key pair in the AWS account for initial SSH access to the cluster's head node](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html?icmpid=docs_ec2_console)
