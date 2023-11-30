@@ -14,9 +14,9 @@ This page describes how to:
 
 ## Prepare the AWS Instance
 
-These instructions assume you have created and logged in to an AWS instance.
+These instructions assume that you have created and logged in to an AWS instance.
 The easiest way to do this if [through the AWS Console's CloudShell feature](https://github.com/CornellCAC/iwrf-cloud/wiki/Login-to-an-AWS-Instance-with-CloudShell).
-The steps in this section need only been performed once, after which any number of ParallelClusters can be created.
+The steps in this section only need to be performed once, after which any number of ParallelClusters can be created.
 The two preparation tasks are:
 * Create and import an SSH key
 * Install the AWS ParallelCluster software
@@ -25,7 +25,7 @@ The two preparation tasks are:
 
 An SSH key pair must be stored with your AWS account and included in the ParallelCluster configuration
 in order for you to log in to the cluster's head node.
-Initial login with a password is not allowed.
+Initially, logging in with a password is not allowed.
 The steps below will create a new key pair in AWS EC2 through the web console,
 but alternative creation methods will also work.
 For information about AWS EC2 key pairs, see [their documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html).
@@ -53,7 +53,7 @@ It is recommended that [this be done in a virtual environment](https://docs.aws.
 The steps below create a virtual environment called "test", install ParallelCluster and also install Node.js,
 which is required by the underlying AWS Cloud Development Kit (AWS CDK):
 
-* From the home directory, create and activate a new virtual environment named "test" (or install in a different location or with a different name):
+* From the home directory, create and activate a new virtual environment named "test" (or you can install in a different location or with a different name):
 
     `python3 -m virtualenv test`
 
@@ -79,22 +79,28 @@ Instead, specify the most recent working version, 16.8.0:
 
 * Create a hello-world.yaml file to define the cluster configuration:
   * Run the configuration generator and supply the necessary values:
-    * pcluster configure --config hello-world.yaml
-    * Enter the number of the desired region or Enter to accept the default
-    * Choose the number of the SSH private key that you will use (do not include the file name extension)
-    * Choose slurm (#1) for the scheduler
-    * Use alinux2 (#1) for the OS (is this right?)
-    * Use t2.micro for the head node type
-    * Select one queue with a default name
-    * Select 1 for the compute resources for the queue (this is the number of resource types)
-    * Accept t2.micro as the type of resource for the queue
-    * Pick some number of instances (4)
-    * Choose the default answers for the remaining options
-    * Bennett recommends a head and worker node root volume size of 50 Gb to hold the OS and docker image plus Singularity sandbox
-      * Can this be set somewhere in here, or do we have to edit the file after it is created by the configure command?
+
+    `pcluster configure --config hello-world.yaml`
+  * Enter the number of the desired region or accept the default
+  * Choose the number of the SSH private key that you will use
+  * Choose slurm (#1) for the scheduler
+  * Use alinux2 (#1) for the OS
+  * Use t2.micro for the head node type
+  * Select one queue with a default name
+  * Select 1 for the compute resources for the queue (this is the number of resource _types_)
+  * Accept t2.micro as the type of resource for the queue
+  * Pick the desired number of instances (test with 4)
+  * Choose the default answers for the remaining options
+    * _Bennett recommends a head and worker node root volume size of 50 Gb to hold the OS and docker image plus Singularity sandbox_
+    * _Can this be set within this command, or do we have to edit the file after it is created by the configure command?_
   * Wait while some cluster components are created, after which the command prompt returns (how long does this take?)
+    * _This line seems wrong now - update this when walking through the steps again_
 
 ## Test the Virtual Cluster
+
+Once the ParallelCluster is configured, it is a good idea to test the configuration
+by creating a cluster, connecting to it and running a simple test program there.
+ 
 [running a Hello World application](https://www.hpcworkshops.com/05-create-cluster/04-run-1stjob.html):
 
 * Create and start the cluster using the configuration file and giving the cluster a name:
