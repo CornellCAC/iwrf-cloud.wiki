@@ -2,7 +2,7 @@
 
 This page discusses the steps to log in to an automatically created Amazon Web Services (AWS) instance
 through the AWS web console using its [CloudShell](https://aws.amazon.com/cloudshell/) functionality.
-After logging in to a CloudShell, you can [Create a ParallelCluster virtual HPC cluster](https://aws.amazon.com/hpc/parallelcluster).
+After logging in to a CloudShell, you can Create a [ParallelCluster](https://aws.amazon.com/hpc/parallelcluster) virtual HPC cluster.
 This description assumes that you have an AWS account and user login.
 
 ## Logging in to the AWS Console
@@ -11,7 +11,7 @@ Begin by logging in to the [AWS web console](https://console.aws.amazon.com/) wi
 The AWS Console is a vast interface to the many facets of the AWS cloud platform,
 and this page only discusses those parts that are relevant to using CloudShell.
 
-It is important that you select region in which you would like to create your instances before starting a CloudShell.
+It is important that you select the region in which you would like to create your instances before starting a CloudShell.
 The CloudShell will be created in the selected region, and the ParallelCluster created from the CloudShell
 will also be in that region.
 Make your selection using the dropdown in the upper right corner of the Console.
