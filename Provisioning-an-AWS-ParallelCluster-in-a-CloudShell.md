@@ -77,24 +77,97 @@ Instead, specify the most recent working version, 16.8.0:
 
 ## Configure and Create a Virtual Cluster
 
-* Create a hello-world.yaml file to define the cluster configuration:
-  * Run the configuration generator and supply the necessary values:
+AWS provides a command that will assist you in creating a configuration file for your parallel cluster.
+The command prompts you to enter values (or accept default values) for a number of options.
+A [description of this process](https://docs.aws.amazon.com/parallelcluster/latest/ug/install-v3-configuring.html)
+may help you determine the correct answers to provide.
+In the steps below, default values are used for any items that are not listed:
 
-    `pcluster configure --config hello-world.yaml`
-  * Enter the number of the desired region or accept the default
-  * Choose the number of the SSH private key that you will use
-  * Choose slurm (#1) for the scheduler
-  * Use alinux2 (#1) for the OS
-  * Use t2.micro for the head node type
-  * Select one queue with a default name
-  * Select 1 for the compute resources for the queue (this is the number of resource _types_)
-  * Accept t2.micro as the type of resource for the queue
-  * Pick the desired number of instances (test with 4)
-  * Choose the default answers for the remaining options
-    * _Bennett recommends a head and worker node root volume size of 50 Gb to hold the OS and docker image plus Singularity sandbox_
-    * _Can this be set within this command, or do we have to edit the file after it is created by the configure command?_
-  * Wait while some cluster components are created, after which the command prompt returns (how long does this take?)
-    * _This line seems wrong now - update this when walking through the steps again_
+* Run the configuration generator to create a hello-world.yaml configuration file:
+
+  `pcluster configure --config hello-world.yaml`
+* Enter the number of the desired region or accept the default.
+* Choose the number of the SSH private key that you will use.
+* Choose slurm (#1) for the scheduler.
+* Use alinux2 (#1) for the OS.
+* Select 1 queue with a default name.
+* Select 1 for the number of compute resources for the queue (this is the number of resource _types_).
+* Select the desired maximum number of worker instances.  These will not be allocated unless needed.
+* Wait half a minute while some cluster components are created, after which the command prompt returns.
+
+The resulting yaml file should look something like this:
+```Scheduler [slurm]:
+Region: us-east-1
+Image:
+  Os: alinux2
+HeadNode:
+  InstanceType: t2.micro
+  Networking:
+    SubnetId: subnet-0bba3aba970c8d14b
+  Ssh:
+    KeyName: MyKey
+Scheduling:
+  Scheduler: slurm
+  SlurmQueues:
+  - Name: test
+    ComputeResources:
+    - Name: t2micro
+      Instances:
+      - InstanceType: t2.micro
+      MinCount: 0
+      MaxCount: 4
+    Networking:
+      SubnetIds:
+      - subnet-0bba3aba970c8d14b
+```
+
+The configuration tool only sets a few of the [many options](https://docs.aws.amazon.com/parallelcluster/latest/ug/cluster-configuration-file-v3.html)
+that can be specified in the configuration file.
+You may want to edit the file by hand after its creation to add additional options.
+In particular, for working with I-WRF you will want to have larger volumes on both the head and worker nodes
+in order to hold the large docker images and the Singularity sandbox.
+You may also want to allocate a shared volume and mount it in each instance.
+The example below augments the configuration above in three places to specify 50 Gb volumes for both types of instances
+and allocate and mount a 100 Gb volume named "ebs".
+
+```Scheduler [slurm]:
+Region: us-east-1
+Image:
+  Os: alinux2
+HeadNode:
+  InstanceType: t2.micro
+  LocalStorage:
+    RootVolume:
+      Size: 50
+  Networking:
+    SubnetId: subnet-0bba3aba970c8d14b
+  Ssh:
+    KeyName: MyKey
+Scheduling:
+  Scheduler: slurm
+  SlurmQueues:
+  - Name: test
+    ComputeResources:
+    - Name: t2micro
+      Instances:
+      - InstanceType: t2.micro
+      MinCount: 0
+      MaxCount: 4
+     ComputeSettings:
+      LocalStorage:
+        RootVolume:
+          Size: 50
+     Networking:
+      SubnetIds:
+      - subnet-0bba3aba970c8d14b
+SharedStorage:
+  - MountDir: /share      
+    Name: ebs
+    StorageType: Ebs
+    EbsSettings:
+      VolumeType: gp3
+      Size: 100
+```
 
 ## Test the Virtual Cluster
 
