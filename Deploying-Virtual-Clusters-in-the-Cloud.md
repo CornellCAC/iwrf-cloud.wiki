@@ -38,7 +38,7 @@ However, since costs may accrue for any cluster that exists, even if it is not c
 it may be preferable to destroy a cluster after you are done using it.
 A new copy of the cluster could then be recreated later from the same specification.
 
-[Provisioning a Cluster on AWS](https://github.com/CornellCAC/iwrf-cloud/wiki/Provisioning-a-Cluster-on-AWS)
+[Provisioning an AWS ParallelCluster in a CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Provisioning-an-AWS-ParallelCluster-in-a-CloudShell)
 
 ## Configuring the virtual cluster nodes
 
