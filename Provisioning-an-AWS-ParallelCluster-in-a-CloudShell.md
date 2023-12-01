@@ -136,9 +136,13 @@ Image:
   Os: alinux2
 HeadNode:
   InstanceType: t2.micro
+```
+```
   LocalStorage:
     RootVolume:
       Size: 50
+```
+```
   Networking:
     SubnetId: subnet-0bba3aba970c8d14b
   Ssh:
@@ -154,12 +158,18 @@ Scheduling:
       MinCount: 0
       MaxCount: 4
      ComputeSettings:
+```
+```
       LocalStorage:
         RootVolume:
           Size: 50
+```
+```
      Networking:
       SubnetIds:
       - subnet-0bba3aba970c8d14b
+```
+```
 SharedStorage:
   - MountDir: /share      
     Name: ebs
