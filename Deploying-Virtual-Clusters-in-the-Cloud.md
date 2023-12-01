@@ -11,7 +11,7 @@ However, for some tasks the reader may need to translate examples for one cloud 
 
 The work of creating and using a virtual compute cluster on a cloud platform is broken down here into four parts:
 * Logging in to a shell on the cloud provider
-* Provisioning (creating) the virtual cluster
+* Configuring (creating) the virtual cluster
 * Configuring the nodes in the virtual cluster
 * Running a job on the virtual cluster
 * Cleaning up after running a job on the virtual cluster
@@ -29,7 +29,7 @@ AWS has this functionality, called [CloudShell](https://aws.amazon.com/cloudshel
 
 [Logging in to an AWS instance with CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Login-to-an-AWS-Instance-with-CloudShell)
 
-## Provisioning a virtual cluster
+## Configuring a virtual cluster
 
 This task involves specifying the characteristics of the virtual cluster you would like to have
 and then executing commands that cause the cluster to be created on the cloud platform.
@@ -38,7 +38,14 @@ However, since costs may accrue for any cluster that exists, even if it is not c
 it may be preferable to destroy a cluster after you are done using it.
 A new copy of the cluster could then be recreated later from the same specification.
 
-[Provisioning an AWS ParallelCluster in a CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Provisioning-an-AWS-ParallelCluster-in-a-CloudShell)
+[Configuring an AWS ParallelCluster in a CloudShell](https://github.com/CornellCAC/iwrf-cloud/wiki/Configuring-an-AWS-ParallelCluster-in-a-CloudShell)
+
+
+## Starting and testing the virtual cluster
+
+TBD
+
+[Starting and testing a ParallelCluster in CloudShell]()
 
 ## Configuring the virtual cluster nodes
 
