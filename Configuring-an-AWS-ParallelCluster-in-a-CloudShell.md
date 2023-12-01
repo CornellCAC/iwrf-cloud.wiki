@@ -1,5 +1,3 @@
-**Note: This content has not yet been completed or fully arranged and formatted!**
-
 ## Introduction
 
 A virtual HPC cluster can be created on a cloud platform by creating some instances
@@ -10,7 +8,6 @@ Amazon Web Services (AWS) provides some assistance with this task through their
 This page describes how to:
 * Prepare an instance for using ParallelCluster.
 * Configure and create a virtual cluster using ParallelCluster.
-* Test the virtual cluster.
 
 ## Prepare the AWS Instance
 
