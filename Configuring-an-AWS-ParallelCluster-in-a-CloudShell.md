@@ -3,11 +3,16 @@
 A virtual HPC cluster can be created on a cloud platform by creating some instances
 (one manager and several worker nodes), then configuring them to provide
 job control functionality with [SLURM](https://slurm.schedmd.com/).
-Amazon Web Services (AWS) provides some assistance with this task through their
+
+Amazon Web Services (AWS) provides assistance with this task through their
 [ParallelCluster](https://aws.amazon.com/hpc/parallelcluster/) management tool.
+They also offer a [ParallelCluster UI](https://docs.aws.amazon.com/parallelcluster/latest/ug/pcui-using-v3.html)
+that provides a user-friendly interface to cluster creation and maintenance.
+The ParallelCluster UI [must be installed on your computer](https://docs.aws.amazon.com/parallelcluster/latest/ug/install-pcui-v3.html) before use.
+
 This page describes how to:
 * Prepare an instance for using ParallelCluster.
-* Configure and create a virtual cluster using ParallelCluster.
+* Configure and create a virtual cluster using the ParallelCluster command line interface.
 
 ## Prepare the AWS Instance
 
