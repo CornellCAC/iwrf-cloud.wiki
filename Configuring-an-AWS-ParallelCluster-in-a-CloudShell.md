@@ -77,7 +77,7 @@ Instead, specify the most recent working version, 16.8.0:
 
     `nvm install 16.8.0`
 
-## Configure and Create a Virtual Cluster
+## Configure a Virtual Cluster
 
 AWS provides a command that will assist you in creating a configuration file for your parallel cluster.
 The command prompts you to enter values (or accept default values) for a number of options.
@@ -129,7 +129,7 @@ You may want to edit the file by hand after its creation to add additional optio
 In particular, for working with I-WRF you will want to have larger volumes on both the head and worker nodes
 in order to hold the large docker images and the Singularity sandbox.
 You may also want to allocate a shared volume and mount it in each instance.
-The example below augments the configuration above in three places to specify 50 Gb volumes for both types of instances
+The example below augments the configuration above in three places (shown in their own blocks) to specify 50 Gb volumes for both types of instances
 and allocate and mount a 100 Gb volume named "ebs".
 
 ```Scheduler [slurm]:
